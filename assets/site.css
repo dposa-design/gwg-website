@@ -70,6 +70,7 @@ a{color:var(--coral-d)}a:hover{color:#8F3329}
 .pop{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
 .pop:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 1px rgba(236,106,92,.45),0 24px 60px rgba(236,106,92,.28)}
 .n{font-family:'Oswald',sans-serif;font-weight:600;font-size:64px;line-height:1;margin:0 0 12px}
+.stat-head{display:flex;align-items:center;gap:18px;margin:0 0 14px}.stat-head .ico,.stat-head .n{margin:0}
 .card p.d{font-size:17px;line-height:1.5;margin:0}
 .card p.src{font-size:14px;color:var(--muted);margin:12px 0 0}
 .source{font-size:14px;color:var(--muted);margin:0 0 48px}.source a{color:var(--muted)}
