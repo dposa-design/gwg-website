@@ -44,7 +44,7 @@ a{color:var(--coral-d)}a:hover{color:#8F3329}
 .band{background:#000;color:#fff;overflow:hidden;padding:22px 0;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2}
 .band .mq{display:flex;gap:40px;width:max-content;font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;animation:marquee 36s linear infinite}
 .band:hover .mq{animation-play-state:paused}
-.band .mq i{font-style:normal;color:var(--coral)}
+.band .mq i{font-style:normal;color:var(--coral);font-size:.5em;align-self:center}
 
 /* Logos */
 .logos{padding-bottom:88px}
