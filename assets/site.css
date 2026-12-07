@@ -134,7 +134,7 @@ form.f .btn{align-self:flex-start}
 .path .tag{font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;margin:0 0 8px;text-transform:uppercase}
 .h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:28px;margin:0 0 20px;text-transform:uppercase}
 .checks{margin:0;padding:0;list-style:none;font-size:18px;line-height:1.6;display:flex;flex-direction:column;gap:16px}
-.checks li{display:flex;gap:14px;align-items:flex-start}.checks svg{flex:0 0 26px;margin-top:1px}
+.checks li{display:flex;gap:14px;align-items:flex-start}.checks svg{flex:0 0 26px;margin-top:1px}.checks .ico-s svg{flex:none;margin:0}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:88px}
 .quotes figure{margin:0;padding:32px;border:1px solid #333;border-radius:10px}
 .quotes blockquote{margin:0 0 20px;font-size:17px;line-height:1.7;font-style:italic;color:#E6E6E6}

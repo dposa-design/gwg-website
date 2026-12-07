@@ -1,4 +1,13 @@
+// =============================================================
+// MENU SWITCH: which For Individuals page the menu links to.
+//   'individuals.html'          = original version
+//   'individuals-revised.html'  = December revision
+// Change the value below, commit, and the site updates.
+// =============================================================
+var INDIVIDUALS_PAGE = 'individuals.html';
+
 (function () {
+  document.querySelectorAll('a[data-individuals]').forEach(function (a) { a.setAttribute('href', INDIVIDUALS_PAGE); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

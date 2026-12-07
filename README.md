@@ -34,5 +34,18 @@ Repo > Settings > Pages > Source: "Deploy from a branch", branch `main`, folder 
 
 Your email address is stored only as a Cloudflare secret and never appears in this repo or on the site.
 
+## Two For Individuals pages (menu switch)
+
+- `individuals.html`: original version
+- `individuals-revised.html`: December revision (Nicole's brief)
+
+Both pages are always reachable by their own address. The menu (header link on the Organizations page and the footer link) points to whichever page is set on the first lines of `assets/site.js`:
+
+```
+var INDIVIDUALS_PAGE = 'individuals.html';
+```
+
+Change it to `'individuals-revised.html'`, commit, and the menu switches within a minute or two.
+
 ## Making changes
 Edit the HTML files or `assets/site.css`, commit, and GitHub Pages republishes in a minute or two.
