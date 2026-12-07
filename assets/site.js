@@ -6,6 +6,9 @@
 // =============================================================
 var INDIVIDUALS_PAGE = 'individuals.html';
 
+// Google Apps Script web app that emails form submissions (see form-handler/Code.gs).
+var FORM_ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_URL';
+
 (function () {
   document.querySelectorAll('a[data-individuals]').forEach(function (a) { a.setAttribute('href', INDIVIDUALS_PAGE); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,9 +59,9 @@ var INDIVIDUALS_PAGE = 'individuals.html';
         form.reportValidity();
         return;
       }
-      if (!live) {
+      if (!live || FORM_ENDPOINT.indexOf('REPLACE') === 0) {
         status.className = 'status err';
-        status.textContent = 'Preview only: form submissions turn on when the site launches.';
+        status.innerHTML = 'Online requests are opening soon. To connect now, please <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Thj9d0ImHhU9hq1a1rbGdaJtSHPhDul_2DEDnU6AUH8bLFWDcAWwRKXsUMp4WQBo_g1aTH730" target="_blank" rel="noopener">book a call</a>.';
         return;
       }
       var fd = new FormData(form);
@@ -66,7 +69,7 @@ var INDIVIDUALS_PAGE = 'individuals.html';
       fd.forEach(function (v, k) { if (k !== 'cf-turnstile-response') data[k] = String(v).trim(); });
       data.token = fd.get('cf-turnstile-response') || '';
       btn.disabled = true; btn.textContent = 'Sending...';
-      fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong.'); }); })
         .then(function () {
           form.innerHTML = '<div class="thanks"><h3>Thank <span class="coral">you.</span></h3><p>' + (form.dataset.thanks || 'We received your note and will be in touch soon.') + '</p></div>';

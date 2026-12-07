@@ -1,51 +1,33 @@
 # Global Wellbeing Group website
 
-Two pages (`index.html` for organizations, `individuals.html` for individuals and universities), shared styles and scripts in `assets/`, and a small Cloudflare Worker in `worker/` that emails form submissions.
+Live at **https://globalwellbeinggroup.com**, published by GitHub Pages from the `main` branch.
 
-## Status: PREVIEW
+## Pages
+- `index.html`: For Organizations (home)
+- `individuals.html`: For Individuals, original version
+- `individuals-revised.html`: For Individuals, December revision (hidden from search engines until chosen)
+- Shared styles and scripts: `assets/site.css`, `assets/site.js`
 
-The live domain still points to Kajabi. This repo publishes a preview only:
-
-- Preview address: `https://dposa-design.github.io/gwg-website/`
-- Both pages carry a `noindex` tag, so search engines ignore the preview.
-- Forms show "Preview only" and send nothing until launch.
-
-### Turn on the preview (one time)
-Repo > Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`. The preview address appears there after a minute or two.
-
-## Launch day (after approval)
-
-1. **Domain:** add a file named `CNAME` containing `globalwellbeinggroup.com`. Then Settings > Pages > Custom domain: `globalwellbeinggroup.com`.
-2. **Cloudflare DNS:** add the domain to Cloudflare, copy any existing records you still need (for example email MX records), and switch nameservers at your registrar. Then point the site to GitHub:
-   - `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - `CNAME` for `www` pointing to `dposa-design.github.io`
-   - SSL/TLS mode: Full. Turn on Enforce HTTPS in GitHub Pages once offered.
-3. **Spam protection:** Cloudflare > Turnstile > Add widget for `globalwellbeinggroup.com`. Paste the site key into both HTML files, replacing `REPLACE_WITH_TURNSTILE_SITE_KEY` (4 places).
-4. **Email delivery:** Cloudflare > Email Routing: enable and verify your inbox as a destination address. Make sure the domain is set up for sending under Email Service.
-5. **Deploy the form handler** from the `worker` folder:
-   ```
-   npx wrangler login
-   npx wrangler secret put TO_EMAIL
-   npx wrangler secret put TURNSTILE_SECRET
-   npx wrangler deploy
-   ```
-6. **Go public:** delete the `<meta name="robots" content="noindex, nofollow">` line from both HTML files.
-7. Test each form on the live site, then disconnect the domain from Kajabi.
-
-Your email address is stored only as a Cloudflare secret and never appears in this repo or on the site.
-
-## Two For Individuals pages (menu switch)
-
-- `individuals.html`: original version
-- `individuals-revised.html`: December revision (Nicole's brief)
-
-Both pages are always reachable by their own address. The menu (header link on the Organizations page and the footer link) points to whichever page is set on the first lines of `assets/site.js`:
-
+## Menu switch (For Individuals)
+The menu links to the page set on the first lines of `assets/site.js`:
 ```
 var INDIVIDUALS_PAGE = 'individuals.html';
 ```
+Change it to `'individuals-revised.html'` and commit. If you switch, also remove the `noindex` robots line from `individuals-revised.html`.
 
-Change it to `'individuals-revised.html'`, commit, and the menu switches within a minute or two.
+## Domain and DNS
+- DNS is managed in Cloudflare (nameservers aida.ns.cloudflare.com and beau.ns.cloudflare.com).
+- Website: four `A` records for `@` (185.199.108.153 to 185.199.111.153) and `CNAME www` to `dposa-design.github.io`, all DNS only (gray cloud).
+- Email: Google Workspace MX, SPF, DKIM and DMARC records. Do not change these.
+- The `CNAME` file in this repo tells GitHub Pages to serve the custom domain.
+
+## Forms (not yet active)
+Until the form handler is set up, forms show a note pointing visitors to Book a Call. To turn them on:
+1. **Turnstile:** Cloudflare > Turnstile > Add widget, hostnames `globalwellbeinggroup.com` and `www.globalwellbeinggroup.com`. Put the site key in the three HTML pages, replacing `REPLACE_WITH_TURNSTILE_SITE_KEY`.
+2. **Form handler:** create a Google Apps Script project, paste `form-handler/Code.gs`, and add Script Properties `TURNSTILE_SECRET`, `TO_EMAIL` and (optional) `COACHING_TO_EMAIL`. Deploy as a Web app (Execute as: Me; Who has access: Anyone).
+3. Put the web app URL in `assets/site.js`, replacing `REPLACE_WITH_APPS_SCRIPT_URL`, and test each form.
+
+No email addresses or secret keys are stored in this repo.
 
 ## Making changes
-Edit the HTML files or `assets/site.css`, commit, and GitHub Pages republishes in a minute or two.
+Edit the files, commit, and GitHub Pages republishes in a minute or two.
