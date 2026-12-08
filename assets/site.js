@@ -6,10 +6,15 @@
 // =============================================================
 var INDIVIDUALS_PAGE = 'individuals.html';
 
+// LOG IN BUTTON: where the Log In button in the menu sends people
+// (the Legacy Builder program login on Kajabi). Change, commit, done.
+var LOGIN_URL = 'https://learn.globalwellbeinggroup.com/login';
+
 // Google Apps Script web app that emails form submissions (see form-handler/Code.gs).
 var FORM_ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_URL';
 
 (function () {
+  document.querySelectorAll('a[data-login]').forEach(function (a) { a.setAttribute('href', LOGIN_URL); });
   document.querySelectorAll('a[data-individuals]').forEach(function (a) { a.setAttribute('href', INDIVIDUALS_PAGE); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var yr = document.getElementById('yr');
