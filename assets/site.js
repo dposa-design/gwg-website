@@ -44,6 +44,16 @@ var FORM_ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_URL';
     so.observe(group);
   });
 
+  // Book a Call pop-up
+  var dlg = document.getElementById('call-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    document.querySelectorAll('[data-open-call]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); dlg.showModal(); var f = dlg.querySelector('input'); if (f) f.focus(); });
+    });
+    dlg.querySelectorAll('[data-close-call]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  }
+
   // Forms
   var live = /(^|\.)globalwellbeinggroup\.com$/i.test(location.hostname);
   document.querySelectorAll('form.f').forEach(function (form) {
@@ -61,7 +71,7 @@ var FORM_ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_URL';
       }
       if (!live || FORM_ENDPOINT.indexOf('REPLACE') === 0) {
         status.className = 'status err';
-        status.innerHTML = 'Online requests are opening soon. To connect now, please <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Thj9d0ImHhU9hq1a1rbGdaJtSHPhDul_2DEDnU6AUH8bLFWDcAWwRKXsUMp4WQBo_g1aTH730" target="_blank" rel="noopener">book a call</a>.';
+        status.textContent = 'Online requests are opening soon. Please check back shortly.';
         return;
       }
       var fd = new FormData(form);

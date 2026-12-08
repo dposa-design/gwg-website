@@ -39,13 +39,14 @@ function doPost(e) {
     var LABELS = {
       organizations: 'Organization inquiry',
       coaching: 'Career Clarity Session request',
-      universities: 'University partnership inquiry'
+      universities: 'University partnership inquiry',
+      call: 'Call request'
     };
     var label = LABELS[formType] || 'Website inquiry';
     var to = (formType === 'coaching' && props.getProperty('COACHING_TO_EMAIL')) || props.getProperty('TO_EMAIL');
 
     var lines = [label + ' from globalwellbeinggroup.com', '', 'Name: ' + name, 'Email: ' + email];
-    if (org) lines.push('University: ' + org);
+    if (org) lines.push((formType === 'call' ? 'Organization: ' : 'University: ') + org);
     if (path) lines.push('Where they are today: ' + path);
     lines.push('', 'Message:', notes || '(none)');
 

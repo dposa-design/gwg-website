@@ -94,7 +94,7 @@ if (/(^|\.)globalwellbeinggroup\.com$/i.test(location.hostname)) { var t = docum
       <a class="txt" href="#approach">For Workplaces</a>
       <a class="txt" href="individuals.html" data-individuals>For Individuals</a>
       <a class="txt" href="#waios">Measure Wellbeing</a>
-      <a class="btn btn-dark pulse" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Thj9d0ImHhU9hq1a1rbGdaJtSHPhDul_2DEDnU6AUH8bLFWDcAWwRKXsUMp4WQBo_g1aTH730" target="_blank" rel="noopener">Book a Call</a>
+      <a class="btn btn-dark pulse" href="#contact" data-open-call>Book a Call</a>
     </nav>
   </header>
   <div class="prog" aria-hidden="true"></div>
@@ -194,7 +194,7 @@ if (/(^|\.)globalwellbeinggroup\.com$/i.test(location.hostname)) { var t = docum
       <h2 class="h-big rv">Ready to make wellbeing a <span class="coral">priority?</span></h2>
       <p style="font-size:19px;line-height:1.7;margin:0 0 32px">If you're a leader working out how to improve wellbeing and engagement, or reduce burnout, on your team or across your organization, share a few details and we'll be in touch.</p>
       <p style="font-weight:700;font-size:17px;margin:0 0 16px">Prefer to talk it through?</p>
-      <a class="btn btn-dark" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Thj9d0ImHhU9hq1a1rbGdaJtSHPhDul_2DEDnU6AUH8bLFWDcAWwRKXsUMp4WQBo_g1aTH730" target="_blank" rel="noopener">Book a Call</a>
+      <a class="btn btn-dark" href="#contact" data-open-call>Book a Call</a>
     </div>
     <form class="f rv s2" data-form="organizations" novalidate>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required autocomplete="name" maxlength="120"></div>
@@ -230,6 +230,24 @@ if (/(^|\.)globalwellbeinggroup\.com$/i.test(location.hostname)) { var t = docum
     <p>© <span id="yr">2026</span> Global Wellbeing Group LLC. All rights reserved.</p>
   </div>
 </footer>
+
+<dialog id="call-dialog" class="call-dialog" aria-labelledby="call-title">
+  <button class="call-close" type="button" data-close-call aria-label="Close">&times;</button>
+  <p class="eyebrow">Book a call</p>
+  <h2 id="call-title">Let's <span class="coral">talk.</span></h2>
+  <p class="call-intro">Share a few details and we'll reach out to schedule a time that works for you.</p>
+  <form class="f" data-form="call" data-thanks="Thank you. We'll be in touch soon to schedule your call." novalidate>
+    <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" type="text" required autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="k-email">Email</label><input id="k-email" name="email" type="email" required autocomplete="email" maxlength="200"></div>
+    <div class="field"><label for="k-org">Organization <span>(optional)</span></label><input id="k-org" name="organization" type="text" autocomplete="organization" maxlength="200"></div>
+    <div class="field"><label for="k-notes">What would you like to discuss? <span>(optional)</span></label><textarea id="k-notes" name="notes" rows="3" maxlength="5000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="k-company">Company</label><input id="k-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="cf-turnstile" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY" data-theme="light" data-size="flexible"></div>
+    <button class="btn btn-coral" type="submit">Request a Call</button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <p class="note">We'll only use your details to respond to your request. This form is protected against spam.</p>
+  </form>
+</dialog>
 
 <script src="assets/site.js"></script>
 </body>
