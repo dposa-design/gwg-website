@@ -21,8 +21,8 @@ Change it to `'individuals-revised.html'` and commit. If you switch, also remove
 - Email: Google Workspace MX, SPF, DKIM and DMARC records. Do not change these.
 - The `CNAME` file in this repo tells GitHub Pages to serve the custom domain.
 
-## Forms (not yet active)
-Until the form handler is set up, forms show a note pointing visitors to Book a Call. To turn them on:
+## Forms
+Forms send through the Google Apps Script project "GWG Website Forms" (dposa@globalwellbeinggroup.com). Setup, for reference:
 1. **Turnstile:** Cloudflare > Turnstile > Add widget, hostnames `globalwellbeinggroup.com` and `www.globalwellbeinggroup.com`. Done: the site key is in all forms.
 2. **Form handler:** create a Google Apps Script project, paste `form-handler/Code.gs`, and add Script Properties `TURNSTILE_SECRET`, `TO_EMAIL` (Danielle: receives every form) and `NICOLE_EMAIL` (also receives coaching requests; Book a Call and other forms go to Danielle only). Deploy as a Web app (Execute as: Me; Who has access: Anyone).
 3. Put the web app URL in `assets/site.js`, replacing `REPLACE_WITH_APPS_SCRIPT_URL`, and test each form.

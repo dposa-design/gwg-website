@@ -11,7 +11,7 @@ var INDIVIDUALS_PAGE = 'individuals.html';
 var LOGIN_URL = 'https://learn.globalwellbeinggroup.com/login';
 
 // Google Apps Script web app that emails form submissions (see form-handler/Code.gs).
-var FORM_ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_URL';
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbynfnmBzxwnEBLNjV6bA6sV0SKX1UaUE1bbfKWXZk55o4A00_JfYJX430U8Ilz4SBF9/exec';
 
 (function () {
   document.querySelectorAll('a[data-login]').forEach(function (a) { a.setAttribute('href', LOGIN_URL); });
