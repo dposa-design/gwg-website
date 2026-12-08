@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<script>
+// Old Kajabi links (login, library, program lessons, checkout) now live on
+// learn.globalwellbeinggroup.com. Send anyone using an old link there, keeping the rest of the address.
+(function () {
+  var p = location.pathname;
+  if (/^\/(login|library|products|offers|password|store|checkouts?|community|users|members)(\/|$)/i.test(p)) {
+    location.replace('https://learn.globalwellbeinggroup.com' + p + location.search + location.hash);
+  }
+})();
+</script>
 <title>Page not found | Global Wellbeing Group</title>
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
@@ -18,6 +28,7 @@
   <p style="display:flex;flex-wrap:wrap;gap:16px">
     <a class="btn btn-dark" href="/">For Workplaces</a>
     <a class="btn btn-coral" href="/individuals.html">For Individuals</a>
+    <a class="btn btn-dark" href="https://learn.globalwellbeinggroup.com/login">Program Log In</a>
   </p>
 </main>
 </body>
