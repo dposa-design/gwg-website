@@ -5,8 +5,8 @@
  * and emails each submission. No secrets live in this file: they are stored in
  * Project Settings > Script Properties:
  *   TURNSTILE_SECRET   Cloudflare Turnstile secret key
- *   TO_EMAIL           inbox for all submissions
- *   COACHING_TO_EMAIL  (optional) inbox for coaching requests, e.g. Nicole
+ *   TO_EMAIL           Danielle's inbox: receives every form
+ *   NICOLE_EMAIL       Nicole's inbox: also receives coaching (Career Clarity Session) requests
  *
  * Deploy > New deployment > Web app: Execute as "Me", Who has access "Anyone".
  */
@@ -43,7 +43,10 @@ function doPost(e) {
       call: 'Call request'
     };
     var label = LABELS[formType] || 'Website inquiry';
-    var to = (formType === 'coaching' && props.getProperty('COACHING_TO_EMAIL')) || props.getProperty('TO_EMAIL');
+    // Everything goes to Danielle; coaching requests also go to Nicole.
+    var recipients = [props.getProperty('TO_EMAIL')];
+    if (formType === 'coaching' && props.getProperty('NICOLE_EMAIL')) recipients.push(props.getProperty('NICOLE_EMAIL'));
+    var to = recipients.filter(String).join(',');
 
     var lines = [label + ' from globalwellbeinggroup.com', '', 'Name: ' + name, 'Email: ' + email];
     if (org) lines.push((formType === 'call' ? 'Organization: ' : 'University: ') + org);
